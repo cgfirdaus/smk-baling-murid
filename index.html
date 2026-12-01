@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Murid SMK Baling">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Pengurusan Murid · SMK Baling</title>
+<style>
+:root{--navy:#123b70;--blue:#1769aa;--bg:#f3f6fb;--ink:#17243a;--muted:#66758b;--line:#e2e8f0;--white:#fff;--green:#16845b;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#123b70,#1769aa);color:white;padding:22px 18px 25px;border-radius:0 0 24px 24px}
+.headrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:12px;letter-spacing:.12em;opacity:.85;font-weight:700}.school{font-size:23px;font-weight:800;margin-top:5px}.sub{font-size:12px;opacity:.8;margin-top:4px}
+.status{font-size:11px;background:#ffffff24;border:1px solid #ffffff50;border-radius:30px;padding:7px 10px;white-space:nowrap}
+main{max-width:760px;margin:auto;padding:16px 14px 40px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-3px}
+.stat,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 3px 12px #1d35570a}
+.stat .n{font-size:26px;font-weight:800;color:var(--navy)}.stat .l{font-size:12px;color:var(--muted);margin-top:3px}
+.sectiontitle{font-weight:800;font-size:16px;margin:22px 2px 10px}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+button,.filebtn{border:0;border-radius:12px;background:var(--navy);color:white;font-weight:700;padding:13px 14px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px}
+button.secondary,.filebtn.secondary{background:#eaf1f9;color:var(--navy);border:1px solid #d5e2f0}
+button.danger{background:#fff0ef;color:var(--red);border:1px solid #f4ceca}
+input[type=search],select{width:100%;border:1px solid #d6deea;border-radius:12px;padding:13px 12px;background:white;font-size:15px;color:var(--ink);outline:none}
+.searchrow{display:grid;grid-template-columns:1fr 125px;gap:8px}
+.list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.student{background:white;border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;color:var(--ink);width:100%}
+.student .name{font-weight:750;font-size:14px}.student .meta{font-size:12px;color:var(--muted);margin-top:4px}.arrow{color:#8190a5;font-size:20px}
+.note{font-size:12px;line-height:1.5;color:var(--muted)}.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}
+.hidden{display:none!important}.pill{display:inline-block;background:#eaf4ff;color:#165b99;padding:5px 8px;border-radius:20px;font-size:11px;font-weight:700}
+.field{padding:10px 0;border-bottom:1px solid var(--line)}.field:last-child{border:0}.field .k{font-size:11px;color:var(--muted);margin-bottom:4px}.field .v{font-size:14px;overflow-wrap:anywhere}
+.modal{position:fixed;inset:0;background:#07182bcc;z-index:10;display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.sheet{background:white;border-radius:20px 20px 14px 14px;width:min(100%,680px);max-height:88vh;overflow:auto;padding:18px}
+.sheethead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.sheethead h2{font-size:18px;margin:0}.close{background:#edf2f8;color:#26384f;padding:8px 12px;min-height:auto}
+label.filebtn input{display:none}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+footer{text-align:center;color:#8793a4;font-size:11px;padding:24px 10px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.actions{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="headrow"><div><div class="brand">SISTEM PENGURUSAN MURID</div><div class="school">SMK BALING</div><div class="sub">KEA0035 · Database setempat</div></div><div class="status" id="netStatus">● Sedia</div></div></header>
+<main>
+  <section class="stats">
+    <div class="stat"><div class="n" id="total">0</div><div class="l">Jumlah murid</div></div>
+    <div class="stat"><div class="n" id="classes">0</div><div class="l">Kelas</div></div>
+    <div class="stat"><div class="n" id="boys">0</div><div class="l">Lelaki</div></div>
+    <div class="stat"><div class="n" id="girls">0</div><div class="l">Perempuan</div></div>
+  </section>
+  <div class="sectiontitle">Pengurusan database</div>
+  <section class="actions">
+    <label class="filebtn"><span>⬆ Import Excel</span><input id="excelFile" type="file" accept=".xlsx,.xls,.csv"></label>
+    <button class="secondary" id="backupBtn">↓ Backup data</button>
+    <label class="filebtn secondary"><span>↻ Pulih backup</span><input id="restoreFile" type="file" accept=".json,application/json"></label>
+    <button class="secondary" id="exportBtn">⇩ Eksport CSV</button>
+  </section>
+  <p class="note" id="importInfo">Import fail Excel untuk menambah atau mengemas kini rekod berdasarkan ID MURID. Rekod yang tiada dalam fail baharu tidak dipadam.</p>
+  <div class="sectiontitle">Carian murid</div>
+  <div class="searchrow"><input type="search" id="search" placeholder="Cari nama atau ID murid…" autocomplete="off"><select id="formFilter"><option value="">Semua tingkatan</option></select></div>
+  <div class="list" id="studentList"><div class="empty">Belum ada data. Import fail Excel untuk bermula.</div></div>
+  <div class="note" id="resultCount"></div>
+  <div class="sectiontitle">Keselamatan data</div>
+  <div class="panel note">Data disimpan dalam storan pelayar pada iPhone ini. Tiada akaun pengguna dan tiada penghantaran data ke server oleh aplikasi ini. Aktifkan kod laluan iPhone, jangan kongsi peranti, dan buat backup secara berkala. Fail backup mengandungi maklumat peribadi murid; simpan dengan selamat.</div>
+  <footer>SMK Baling · KEA0035 · Aplikasi setempat</footer>
+</main>
+<div class="modal hidden" id="modal"><div class="sheet"><div class="sheethead"><h2 id="modalTitle">Maklumat murid</h2><button class="close" id="closeModal">Tutup</button></div><div id="modalBody"></div></div></div>
+<script src="xlsx.full.min.js"></script>
+<script src="app.js"></script>
+</body></html>

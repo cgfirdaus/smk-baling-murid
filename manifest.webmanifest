@@ -1,0 +1,22 @@
+{
+  "name": "Pengurusan Murid SMK Baling",
+  "short_name": "Murid Baling",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#123b70",
+  "description": "Aplikasi pengurusan murid setempat SMK Baling, KEA0035",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

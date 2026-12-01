@@ -1,0 +1,5 @@
+const CACHE="smk-baling-v1";
+const CORE=["./","./index.html","./app.js","./manifest.webmanifest","./icon-192.png","./icon-512.png","https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"];
+self.addEventListener("install",event=>{event.waitUntil((async()=>{const c=await caches.open(CACHE);for(const u of CORE){try{await c.add(u)}catch(e){console.warn("Cache skipped:",u)}}await self.skipWaiting()})())});
+self.addEventListener("activate",event=>event.waitUntil((async()=>{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})()));
+self.addEventListener("fetch",event=>{if(event.request.method!=="GET")return;event.respondWith((async()=>{const cached=await caches.match(event.request);if(cached)return cached;try{const res=await fetch(event.request);if(res.ok&&(new URL(event.request.url).origin===location.origin||event.request.url.includes("xlsx.full.min.js"))){const c=await caches.open(CACHE);c.put(event.request,res.clone())}return res}catch(e){return cached||Response.error()}})())});
